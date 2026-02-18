@@ -1,1 +1,1723 @@
+<!DOCTYPE html>
 
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom & Co. — Client Portal</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+–cream: #faf7f2;
+–warm-white: #fffef9;
+–gold: #c9a96e;
+–gold-light: #e8d5b0;
+–gold-dark: #a07840;
+–charcoal: #2c2825;
+–warm-gray: #7a7168;
+–soft-gray: #e8e4de;
+–blush: #f0e4dc;
+–sage: #8fa68a;
+–sage-light: #d4e0d2;
+–rose: #c8796a;
+–rose-light: #f5e2de;
+}
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+color: var(–charcoal);
+min-height: 100vh;
+overflow-x: hidden;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+position: fixed;
+left: 0; top: 0; bottom: 0;
+width: 240px;
+background: var(–charcoal);
+display: flex;
+flex-direction: column;
+padding: 0;
+z-index: 100;
+}
+
+.sidebar-brand {
+padding: 32px 28px 24px;
+border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+.brand-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 22px;
+font-weight: 300;
+color: var(–gold-light);
+letter-spacing: 0.04em;
+line-height: 1.2;
+}
+
+.brand-tag {
+font-size: 10px;
+color: var(–warm-gray);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+margin-top: 4px;
+}
+
+.sidebar-nav {
+padding: 20px 0;
+flex: 1;
+}
+
+.nav-section-label {
+font-size: 9px;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: rgba(255,255,255,0.25);
+padding: 16px 28px 8px;
+}
+
+.nav-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 11px 28px;
+color: rgba(255,255,255,0.55);
+cursor: pointer;
+transition: all 0.2s;
+font-size: 13.5px;
+font-weight: 400;
+border-left: 2px solid transparent;
+text-decoration: none;
+}
+
+.nav-item:hover { color: rgba(255,255,255,0.9); background: rgba(255,255,255,0.04); }
+
+.nav-item.active {
+color: var(–gold-light);
+background: rgba(201,169,110,0.08);
+border-left-color: var(–gold);
+}
+
+.nav-icon { font-size: 16px; width: 20px; text-align: center; }
+
+.nav-badge {
+margin-left: auto;
+background: var(–rose);
+color: white;
+font-size: 10px;
+padding: 1px 6px;
+border-radius: 10px;
+font-weight: 500;
+}
+
+.sidebar-footer {
+padding: 20px 28px;
+border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.user-pill {
+display: flex;
+align-items: center;
+gap: 10px;
+}
+
+.user-avatar {
+width: 34px; height: 34px;
+border-radius: 50%;
+background: linear-gradient(135deg, var(–gold), var(–gold-dark));
+display: flex; align-items: center; justify-content: center;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 14px;
+color: white;
+font-weight: 600;
+flex-shrink: 0;
+}
+
+.user-name { font-size: 13px; color: rgba(255,255,255,0.7); font-weight: 400; }
+.user-role { font-size: 11px; color: rgba(255,255,255,0.3); margin-top: 1px; }
+
+/* ── MAIN ── */
+.main {
+margin-left: 240px;
+min-height: 100vh;
+display: flex;
+flex-direction: column;
+}
+
+.topbar {
+background: var(–warm-white);
+border-bottom: 1px solid var(–soft-gray);
+padding: 16px 40px;
+display: flex;
+align-items: center;
+justify-content: space-between;
+position: sticky;
+top: 0;
+z-index: 50;
+}
+
+.topbar-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20px;
+font-weight: 400;
+color: var(–charcoal);
+font-style: italic;
+}
+
+.topbar-actions { display: flex; gap: 12px; align-items: center; }
+
+.topbar-btn {
+background: none;
+border: 1px solid var(–soft-gray);
+padding: 7px 16px;
+border-radius: 6px;
+font-size: 13px;
+cursor: pointer;
+font-family: ‘DM Sans’, sans-serif;
+color: var(–warm-gray);
+transition: all 0.2s;
+}
+
+.topbar-btn:hover { border-color: var(–gold); color: var(–gold-dark); }
+
+.topbar-btn.primary {
+background: var(–charcoal);
+border-color: var(–charcoal);
+color: var(–gold-light);
+}
+
+.topbar-btn.primary:hover { background: var(–gold-dark); border-color: var(–gold-dark); color: white; }
+
+.content { padding: 36px 40px; flex: 1; }
+
+/* ── HERO CARD ── */
+.hero-card {
+background: var(–charcoal);
+border-radius: 16px;
+padding: 36px 40px;
+display: grid;
+grid-template-columns: 1fr auto;
+gap: 24px;
+align-items: center;
+margin-bottom: 28px;
+position: relative;
+overflow: hidden;
+}
+
+.hero-card::before {
+content: ‘’;
+position: absolute;
+top: -60px; right: -60px;
+width: 240px; height: 240px;
+border-radius: 50%;
+background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+}
+
+.hero-card::after {
+content: ‘💍’;
+position: absolute;
+bottom: -10px; right: 36px;
+font-size: 120px;
+opacity: 0.05;
+}
+
+.hero-greeting {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 13px;
+font-weight: 300;
+color: var(–gold);
+letter-spacing: 0.12em;
+text-transform: uppercase;
+margin-bottom: 8px;
+}
+
+.hero-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 38px;
+font-weight: 300;
+color: var(–warm-white);
+line-height: 1.1;
+margin-bottom: 14px;
+}
+
+.hero-name em { font-style: italic; color: var(–gold-light); }
+
+.hero-meta {
+display: flex;
+gap: 24px;
+flex-wrap: wrap;
+}
+
+.hero-meta-item {
+display: flex;
+align-items: center;
+gap: 6px;
+font-size: 13px;
+color: rgba(255,255,255,0.55);
+}
+
+.hero-meta-item span { color: rgba(255,255,255,0.8); }
+
+.countdown-box {
+text-align: center;
+background: rgba(201,169,110,0.12);
+border: 1px solid rgba(201,169,110,0.25);
+border-radius: 12px;
+padding: 20px 28px;
+min-width: 140px;
+}
+
+.countdown-num {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 52px;
+font-weight: 300;
+color: var(–gold-light);
+line-height: 1;
+}
+
+.countdown-label {
+font-size: 11px;
+letter-spacing: 0.1em;
+text-transform: uppercase;
+color: rgba(255,255,255,0.4);
+margin-top: 6px;
+}
+
+/* ── STATS STRIP ── */
+.stats-strip {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 14px;
+margin-bottom: 28px;
+}
+
+.stat-card {
+background: var(–warm-white);
+border: 1px solid var(–soft-gray);
+border-radius: 12px;
+padding: 20px 22px;
+position: relative;
+overflow: hidden;
+transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
+
+.stat-card::before {
+content: ‘’;
+position: absolute;
+top: 0; left: 0; right: 0;
+height: 3px;
+}
+
+.stat-card.gold::before { background: var(–gold); }
+.stat-card.sage::before { background: var(–sage); }
+.stat-card.rose::before { background: var(–rose); }
+.stat-card.blue::before { background: #7a9cc4; }
+
+.stat-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(–warm-gray); margin-bottom: 8px; }
+
+.stat-value {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 28px;
+font-weight: 400;
+color: var(–charcoal);
+line-height: 1;
+}
+
+.stat-sub { font-size: 12px; color: var(–warm-gray); margin-top: 4px; }
+
+/* ── GRID ── */
+.two-col { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+
+.section-card {
+background: var(–warm-white);
+border: 1px solid var(–soft-gray);
+border-radius: 14px;
+overflow: hidden;
+margin-bottom: 20px;
+}
+
+.section-header {
+padding: 18px 24px;
+border-bottom: 1px solid var(–soft-gray);
+display: flex;
+align-items: center;
+justify-content: space-between;
+}
+
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 17px;
+font-weight: 400;
+color: var(–charcoal);
+display: flex;
+align-items: center;
+gap: 8px;
+}
+
+.section-title .icon { font-size: 15px; }
+
+.section-link {
+font-size: 12px;
+color: var(–gold-dark);
+text-decoration: none;
+cursor: pointer;
+font-weight: 500;
+}
+
+.section-body { padding: 20px 24px; }
+
+/* ── SERVICE CARDS ── */
+.service-grid { display: flex; flex-direction: column; gap: 12px; }
+
+.service-item {
+border: 1px solid var(–soft-gray);
+border-radius: 10px;
+padding: 16px 18px;
+display: flex;
+align-items: center;
+gap: 14px;
+transition: border-color 0.2s, box-shadow 0.2s;
+cursor: pointer;
+}
+
+.service-item:hover { border-color: var(–gold-light); box-shadow: 0 4px 12px rgba(0,0,0,0.04); }
+
+.service-emoji {
+width: 44px; height: 44px;
+border-radius: 10px;
+display: flex; align-items: center; justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+}
+
+.service-emoji.photo { background: #fef3e2; }
+.service-emoji.video { background: #eef4fb; }
+.service-emoji.cater { background: #f0f7ee; }
+.service-emoji.plan { background: #fce8e6; }
+
+.service-info { flex: 1; }
+.service-name { font-size: 14px; font-weight: 500; color: var(–charcoal); margin-bottom: 3px; }
+.service-pkg { font-size: 12px; color: var(–warm-gray); }
+
+.service-right { text-align: right; flex-shrink: 0; }
+.service-price { font-family: ‘Cormorant Garamond’, serif; font-size: 18px; color: var(–charcoal); font-weight: 400; }
+
+.badge {
+display: inline-flex;
+align-items: center;
+padding: 3px 9px;
+border-radius: 20px;
+font-size: 11px;
+font-weight: 500;
+letter-spacing: 0.02em;
+margin-top: 4px;
+}
+
+.badge.confirmed { background: #e8f5e9; color: #388e3c; }
+.badge.pending { background: #fff8e1; color: #f57c00; }
+.badge.delivered { background: #e3f2fd; color: #1976d2; }
+.badge.progress { background: var(–sage-light); color: #4a7a46; }
+
+/* ── PAYMENTS ── */
+.payment-list { display: flex; flex-direction: column; gap: 10px; }
+
+.payment-item {
+display: flex;
+align-items: center;
+gap: 12px;
+padding: 13px 16px;
+border-radius: 9px;
+background: var(–cream);
+border: 1px solid transparent;
+transition: all 0.2s;
+}
+
+.payment-item:hover { border-color: var(–soft-gray); }
+
+.payment-dot {
+width: 10px; height: 10px;
+border-radius: 50%;
+flex-shrink: 0;
+}
+
+.payment-dot.paid { background: var(–sage); }
+.payment-dot.pending { background: var(–gold); }
+.payment-dot.overdue { background: var(–rose); }
+
+.payment-info { flex: 1; }
+.payment-type { font-size: 13px; font-weight: 500; color: var(–charcoal); }
+.payment-due { font-size: 11px; color: var(–warm-gray); margin-top: 2px; }
+
+.payment-amount {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 18px;
+font-weight: 400;
+text-align: right;
+}
+
+.payment-amount.paid { color: var(–sage); }
+.payment-amount.pending { color: var(–charcoal); }
+.payment-amount.overdue { color: var(–rose); }
+
+.payment-status { font-size: 11px; text-align: right; margin-top: 2px; color: var(–warm-gray); }
+
+/* ── TASKS ── */
+.task-list { display: flex; flex-direction: column; gap: 8px; }
+
+.task-item {
+display: flex;
+align-items: flex-start;
+gap: 12px;
+padding: 12px 14px;
+border-radius: 9px;
+border: 1px solid var(–soft-gray);
+background: white;
+transition: all 0.2s;
+cursor: pointer;
+}
+
+.task-item:hover { border-color: var(–gold-light); }
+.task-item.done { opacity: 0.5; }
+
+.task-check {
+width: 18px; height: 18px;
+border: 1.5px solid var(–soft-gray);
+border-radius: 4px;
+flex-shrink: 0;
+margin-top: 1px;
+display: flex; align-items: center; justify-content: center;
+transition: all 0.2s;
+cursor: pointer;
+font-size: 11px;
+}
+
+.task-item.done .task-check {
+background: var(–sage);
+border-color: var(–sage);
+color: white;
+}
+
+.task-info { flex: 1; }
+.task-name { font-size: 13px; color: var(–charcoal); font-weight: 400; }
+.task-item.done .task-name { text-decoration: line-through; color: var(–warm-gray); }
+.task-cat { font-size: 11px; color: var(–warm-gray); margin-top: 2px; }
+
+.task-due {
+font-size: 11px;
+color: var(–warm-gray);
+flex-shrink: 0;
+padding: 2px 8px;
+border-radius: 4px;
+background: var(–cream);
+}
+
+.task-due.urgent { background: var(–rose-light); color: var(–rose); }
+
+/* ── MESSAGING ── */
+.messages-area {
+max-height: 260px;
+overflow-y: auto;
+display: flex;
+flex-direction: column;
+gap: 12px;
+margin-bottom: 16px;
+padding-right: 4px;
+}
+
+.messages-area::-webkit-scrollbar { width: 4px; }
+.messages-area::-webkit-scrollbar-track { background: transparent; }
+.messages-area::-webkit-scrollbar-thumb { background: var(–soft-gray); border-radius: 2px; }
+
+.message-bubble {
+max-width: 82%;
+padding: 11px 14px;
+border-radius: 12px;
+font-size: 13px;
+line-height: 1.5;
+}
+
+.message-bubble.staff {
+background: var(–charcoal);
+color: rgba(255,255,255,0.88);
+border-bottom-left-radius: 3px;
+align-self: flex-start;
+}
+
+.message-bubble.client {
+background: var(–gold-light);
+color: var(–charcoal);
+border-bottom-right-radius: 3px;
+align-self: flex-end;
+}
+
+.message-meta {
+font-size: 10px;
+color: var(–warm-gray);
+margin-top: 4px;
+}
+
+.message-meta.right { text-align: right; }
+
+.message-input-row {
+display: flex;
+gap: 8px;
+}
+
+.message-input {
+flex: 1;
+padding: 10px 14px;
+border: 1px solid var(–soft-gray);
+border-radius: 8px;
+font-size: 13px;
+font-family: ‘DM Sans’, sans-serif;
+background: var(–cream);
+outline: none;
+transition: border-color 0.2s;
+color: var(–charcoal);
+resize: none;
+height: 40px;
+}
+
+.message-input:focus { border-color: var(–gold); }
+
+.send-btn {
+background: var(–charcoal);
+color: var(–gold-light);
+border: none;
+padding: 0 18px;
+border-radius: 8px;
+font-size: 16px;
+cursor: pointer;
+transition: background 0.2s;
+display: flex; align-items: center; justify-content: center;
+}
+
+.send-btn:hover { background: var(–gold-dark); color: white; }
+
+/* ── GALLERY LINK ── */
+.gallery-card {
+background: linear-gradient(135deg, var(–charcoal) 0%, #3d3530 100%);
+border-radius: 12px;
+padding: 20px;
+display: flex;
+align-items: center;
+gap: 14px;
+cursor: pointer;
+transition: transform 0.2s;
+margin-bottom: 12px;
+text-decoration: none;
+}
+
+.gallery-card:hover { transform: translateY(-2px); }
+
+.gallery-icon {
+width: 44px; height: 44px;
+border-radius: 10px;
+background: rgba(201,169,110,0.2);
+border: 1px solid rgba(201,169,110,0.3);
+display: flex; align-items: center; justify-content: center;
+font-size: 22px;
+flex-shrink: 0;
+}
+
+.gallery-text { flex: 1; }
+.gallery-title { font-size: 14px; font-weight: 500; color: var(–gold-light); }
+.gallery-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-top: 3px; }
+.gallery-arrow { color: var(–gold); font-size: 18px; }
+
+/* ── TIMELINE ── */
+.timeline { position: relative; }
+.timeline::before {
+content: ‘’;
+position: absolute;
+left: 14px; top: 20px; bottom: 0;
+width: 1px;
+background: var(–soft-gray);
+}
+
+.timeline-item {
+display: flex;
+gap: 16px;
+padding-bottom: 20px;
+position: relative;
+}
+
+.timeline-dot {
+width: 28px; height: 28px;
+border-radius: 50%;
+flex-shrink: 0;
+display: flex; align-items: center; justify-content: center;
+font-size: 12px;
+z-index: 1;
+}
+
+.timeline-dot.done { background: var(–sage); color: white; }
+.timeline-dot.current { background: var(–gold); color: white; border: 2px solid var(–gold-light); }
+.timeline-dot.upcoming { background: white; border: 2px solid var(–soft-gray); color: var(–warm-gray); }
+
+.timeline-content { padding-top: 4px; }
+.timeline-title { font-size: 13px; font-weight: 500; color: var(–charcoal); }
+.timeline-date { font-size: 11px; color: var(–warm-gray); margin-top: 2px; }
+
+/* ── TABS ── */
+.tabs { display: flex; border-bottom: 1px solid var(–soft-gray); margin-bottom: 20px; }
+
+.tab {
+padding: 10px 20px;
+font-size: 13px;
+color: var(–warm-gray);
+cursor: pointer;
+border-bottom: 2px solid transparent;
+transition: all 0.2s;
+font-family: ‘DM Sans’, sans-serif;
+}
+
+.tab:hover { color: var(–charcoal); }
+.tab.active { color: var(–charcoal); border-bottom-color: var(–gold); font-weight: 500; }
+
+/* ── TAB PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── PROGRESS BAR ── */
+.progress-section { margin-bottom: 20px; }
+.progress-label { display: flex; justify-content: space-between; font-size: 12px; color: var(–warm-gray); margin-bottom: 6px; }
+.progress-label strong { color: var(–charcoal); }
+.progress-bar { height: 6px; background: var(–soft-gray); border-radius: 3px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(–gold-dark), var(–gold)); transition: width 1s ease; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeInUp {
+from { opacity: 0; transform: translateY(16px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+from { transform: translateX(-100%); }
+to { transform: translateX(0); }
+}
+
+.hero-card { animation: fadeInUp 0.5s ease both; }
+.stats-strip { animation: fadeInUp 0.5s 0.1s ease both; }
+.two-col { animation: fadeInUp 0.5s 0.2s ease both; }
+
+/* ── NOTIFICATION DOT ── */
+.notif-dot {
+width: 8px; height: 8px;
+background: var(–rose);
+border-radius: 50%;
+display: inline-block;
+}
+
+/* ── HAMBURGER BUTTON ── */
+.hamburger {
+display: none;
+background: none;
+border: none;
+cursor: pointer;
+padding: 4px;
+flex-direction: column;
+gap: 5px;
+z-index: 200;
+}
+
+.hamburger span {
+display: block;
+width: 22px;
+height: 2px;
+background: var(–charcoal);
+border-radius: 2px;
+transition: all 0.3s;
+}
+
+.hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.open span:nth-child(2) { opacity: 0; }
+.hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── OVERLAY ── */
+.sidebar-overlay {
+display: none;
+position: fixed;
+inset: 0;
+background: rgba(0,0,0,0.5);
+z-index: 98;
+opacity: 0;
+transition: opacity 0.3s;
+}
+
+.sidebar-overlay.visible {
+display: block;
+opacity: 1;
+}
+
+/* ── BOTTOM NAV (mobile) ── */
+.bottom-nav {
+display: none;
+position: fixed;
+bottom: 0; left: 0; right: 0;
+background: var(–charcoal);
+z-index: 100;
+padding: 8px 0 max(8px, env(safe-area-inset-bottom));
+border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+.bottom-nav-inner {
+display: flex;
+justify-content: space-around;
+}
+
+.bottom-nav-item {
+display: flex;
+flex-direction: column;
+align-items: center;
+gap: 3px;
+padding: 4px 10px;
+cursor: pointer;
+color: rgba(255,255,255,0.45);
+font-size: 10px;
+letter-spacing: 0.03em;
+transition: color 0.2s;
+position: relative;
+-webkit-tap-highlight-color: transparent;
+}
+
+.bottom-nav-item .bnav-icon { font-size: 20px; line-height: 1; }
+.bottom-nav-item.active { color: var(–gold-light); }
+
+.bottom-nav-badge {
+position: absolute;
+top: 2px; right: 6px;
+background: var(–rose);
+color: white;
+font-size: 9px;
+width: 14px; height: 14px;
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-weight: 600;
+}
+
+/* ── MOBILE BREAKPOINT ── */
+@media (max-width: 768px) {
+
+```
+/* Hide desktop sidebar, show mobile controls */
+.sidebar {
+  transform: translateX(-100%);
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 99;
+  width: 280px;
+}
+
+.sidebar.open {
+  transform: translateX(0);
+  animation: none;
+}
+
+.hamburger { display: flex; }
+.bottom-nav { display: block; }
+
+/* Main takes full width */
+.main { margin-left: 0; padding-bottom: 70px; }
+
+/* Topbar adjustments */
+.topbar { padding: 12px 16px; }
+.topbar-actions .topbar-btn { display: none; }
+.topbar-actions .topbar-btn:last-child { display: inline-flex; padding: 6px 12px; font-size: 12px; }
+
+/* Content padding */
+.content { padding: 20px 16px; }
+
+/* Hero card stacks vertically */
+.hero-card {
+  grid-template-columns: 1fr;
+  padding: 24px 22px;
+}
+
+.hero-card::after { font-size: 80px; bottom: -8px; right: 16px; opacity: 0.06; }
+.hero-name { font-size: 28px; }
+.hero-meta { gap: 12px; flex-wrap: wrap; }
+
+.countdown-box { display: flex; align-items: center; gap: 14px; padding: 14px 18px; text-align: left; }
+.countdown-num { font-size: 38px; }
+
+/* Stats: 2 columns on mobile */
+.stats-strip { grid-template-columns: 1fr 1fr; gap: 10px; }
+.stat-card { padding: 14px 16px; }
+.stat-value { font-size: 22px; }
+
+/* Two col becomes single */
+.two-col { grid-template-columns: 1fr; }
+
+/* Section cards */
+.section-header { padding: 14px 18px; }
+.section-body { padding: 16px 18px; }
+
+/* Progress grid */
+.progress-section .section-body > div { grid-template-columns: 1fr !important; }
+
+/* Payments: hide method on mobile */
+.payment-item { padding: 11px 12px; }
+
+/* Service items */
+.service-item { padding: 12px 14px; gap: 10px; }
+.service-emoji { width: 38px; height: 38px; font-size: 18px; }
+
+/* Tasks */
+.task-item { padding: 10px 12px; }
+
+/* Messages */
+.messages-area { max-height: 320px; }
+```
+
+}
+
+@media (max-width: 420px) {
+.stats-strip { grid-template-columns: 1fr 1fr; }
+.hero-name { font-size: 24px; }
+.hero-meta { gap: 8px; }
+.hero-meta-item { font-size: 12px; }
+.topbar-actions .topbar-btn:last-child { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-name">Bloom & Co.</div>
+    <div class="brand-tag">Wedding Studio</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">My Wedding</div>
+    <div class="nav-item active" onclick="setPage('dashboard')" data-page="dashboard">
+      <span class="nav-icon">🏠</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="setPage('services')" data-page="services">
+      <span class="nav-icon">💼</span> My Services
+    </div>
+    <div class="nav-item" onclick="setPage('payments')" data-page="payments">
+      <span class="nav-icon">💳</span> Payments
+    </div>
+    <div class="nav-item" onclick="setPage('checklist')" data-page="checklist">
+      <span class="nav-icon">✅</span> Checklist
+    </div>
+    <div class="nav-item" onclick="setPage('messages')" data-page="messages">
+      <span class="nav-icon">💬</span> Messages
+      <span class="nav-badge">2</span>
+    </div>
+    <div class="nav-section-label">Documents</div>
+    <div class="nav-item" onclick="setPage('gallery')" data-page="gallery">
+      <span class="nav-icon">📷</span> Gallery & Videos
+    </div>
+    <div class="nav-item" onclick="setPage('contracts')" data-page="contracts">
+      <span class="nav-icon">📄</span> Contracts
+    </div>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="user-pill">
+      <div class="user-avatar">SR</div>
+      <div>
+        <div class="user-name">Sophie & Ryan</div>
+        <div class="user-role">Client Portal</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- MOBILE OVERLAY -->
+
+<div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+<!-- BOTTOM NAV (mobile only) -->
+
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <div class="bottom-nav-item active" id="bnav-dashboard" onclick="setPage('dashboard')" data-page="dashboard">
+      <span class="bnav-icon">🏠</span>
+      <span>Home</span>
+    </div>
+    <div class="bottom-nav-item" id="bnav-services" onclick="setPage('services')" data-page="services">
+      <span class="bnav-icon">💼</span>
+      <span>Services</span>
+    </div>
+    <div class="bottom-nav-item" id="bnav-payments" onclick="setPage('payments')" data-page="payments">
+      <span class="bnav-icon">💳</span>
+      <span>Payments</span>
+    </div>
+    <div class="bottom-nav-item" id="bnav-checklist" onclick="setPage('checklist')" data-page="checklist">
+      <span class="bnav-icon">✅</span>
+      <span>Tasks</span>
+    </div>
+    <div class="bottom-nav-item" id="bnav-messages" onclick="setPage('messages')" data-page="messages">
+      <span class="bnav-icon">💬</span>
+      <span>Messages</span>
+      <div class="bottom-nav-badge">2</div>
+    </div>
+    <div class="bottom-nav-item" id="bnav-gallery" onclick="setPage('gallery')" data-page="gallery">
+      <span class="bnav-icon">📷</span>
+      <span>Gallery</span>
+    </div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+
+<main class="main">
+  <div class="topbar">
+    <div style="display:flex; align-items:center; gap:12px;">
+      <button class="hamburger" id="hamburger-btn" onclick="toggleSidebar()" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-title" id="page-title">Welcome to your portal</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="topbar-btn" onclick="setPage('messages')" data-page="messages">💬 Message Us</button>
+      <button class="topbar-btn primary">⬇ Download Contract</button>
+    </div>
+  </div>
+
+  <div class="content">
+
+```
+<!-- DASHBOARD PAGE -->
+<div id="page-dashboard" class="tab-panel active">
+
+  <div class="hero-card">
+    <div>
+      <div class="hero-greeting">Your Special Day</div>
+      <div class="hero-name">Sophie <em>&</em> Ryan</div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">📅 <span>October 18, 2025</span></div>
+        <div class="hero-meta-item">📍 <span>The Rosewood Estate, Napa Valley</span></div>
+        <div class="hero-meta-item">👥 <span>180 Guests</span></div>
+      </div>
+    </div>
+    <div class="countdown-box">
+      <div class="countdown-num">243</div>
+      <div class="countdown-label">Days to Go</div>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-card gold">
+      <div class="stat-label">Total Budget</div>
+      <div class="stat-value">$18,500</div>
+      <div class="stat-sub">All services combined</div>
+    </div>
+    <div class="stat-card sage">
+      <div class="stat-label">Total Paid</div>
+      <div class="stat-value">$7,400</div>
+      <div class="stat-sub">40% of total</div>
+    </div>
+    <div class="stat-card rose">
+      <div class="stat-label">Balance Due</div>
+      <div class="stat-value">$11,100</div>
+      <div class="stat-sub">Next: $7,400 by July 1</div>
+    </div>
+    <div class="stat-card blue">
+      <div class="stat-label">Your Status</div>
+      <div class="stat-value" style="font-size:20px; padding-top:4px;">✨ Booked</div>
+      <div class="stat-sub">Everything confirmed</div>
+    </div>
+  </div>
+
+  <div class="progress-section">
+    <div class="section-card">
+      <div class="section-header">
+        <div class="section-title"><span class="icon">📊</span> Planning Progress</div>
+        <span class="section-link">View All Tasks →</span>
+      </div>
+      <div class="section-body">
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+          <div>
+            <div class="progress-label"><span>Overall Checklist</span><strong>7 / 18 done</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:39%"></div></div>
+          </div>
+          <div>
+            <div class="progress-label"><span>Payments Complete</span><strong>1 / 3 paid</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+          </div>
+          <div>
+            <div class="progress-label"><span>Contracts Signed</span><strong>3 / 4 signed</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:75%"></div></div>
+          </div>
+          <div>
+            <div class="progress-label"><span>Days Until Wedding</span><strong>243 / 365</strong></div>
+            <div class="progress-bar"><div class="progress-fill" style="width:33%"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div>
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title"><span class="icon">📅</span> Upcoming Milestones</div>
+        </div>
+        <div class="section-body">
+          <div class="timeline">
+            <div class="timeline-item">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Retainer Paid & Contracts Signed</div>
+                <div class="timeline-date">Completed · Feb 1, 2025</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot done">✓</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Engagement Photo Session</div>
+                <div class="timeline-date">Completed · Feb 14, 2025</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot current">→</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Submit Menu Selections & Guest Dietary Info</div>
+                <div class="timeline-date" style="color: var(--gold-dark); font-weight:500;">Due · Mar 30, 2025</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot upcoming">4</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Menu Tasting Appointment</div>
+                <div class="timeline-date">Scheduled · Apr 12, 2025</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot upcoming">5</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Mid-Payment Due ($7,400)</div>
+                <div class="timeline-date">Due · July 1, 2025</div>
+              </div>
+            </div>
+            <div class="timeline-item">
+              <div class="timeline-dot upcoming">6</div>
+              <div class="timeline-content">
+                <div class="timeline-title">Final Timeline Review Call</div>
+                <div class="timeline-date">Sep 15, 2025</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-card" style="margin-bottom:16px;">
+        <div class="section-header">
+          <div class="section-title"><span class="icon">💬</span> Recent Messages</div>
+          <span class="section-link" onclick="setPage('messages')" data-page="messages">View All →</span>
+        </div>
+        <div class="section-body" style="padding:16px 20px;">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div>
+              <div class="message-bubble staff" style="max-width:100%">
+                Hi Sophie! Your engagement photos are looking stunning — we'll have the gallery ready within 2 weeks! 🌸
+              </div>
+              <div class="message-meta">Bloom & Co. Team · 2 days ago</div>
+            </div>
+            <div style="align-items:flex-end; display:flex; flex-direction:column;">
+              <div class="message-bubble client" style="max-width:100%">
+                We can't wait to see them! Also, can we discuss the catering menu?
+              </div>
+              <div class="message-meta right">Sophie · 3 days ago</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-card">
+        <div class="section-header">
+          <div class="section-title"><span class="icon">⚡</span> Action Required</div>
+        </div>
+        <div class="section-body">
+          <div style="display:flex; flex-direction:column; gap:10px;">
+            <div class="task-item" style="background: #fff8e1; border-color: #ffe082;">
+              <div class="task-check" style="border-color:#f57c00; color:#f57c00;">!</div>
+              <div class="task-info">
+                <div class="task-name">Submit Dietary Requirements</div>
+                <div class="task-cat">Catering · Due Mar 30</div>
+              </div>
+              <div class="task-due urgent">3 weeks</div>
+            </div>
+            <div class="task-item">
+              <div class="task-check"></div>
+              <div class="task-info">
+                <div class="task-name">Submit Song Selections for Video</div>
+                <div class="task-cat">Videography · Due Apr 15</div>
+              </div>
+              <div class="task-due">5 weeks</div>
+            </div>
+            <div class="task-item">
+              <div class="task-check"></div>
+              <div class="task-info">
+                <div class="task-name">Confirm Day-of Timeline</div>
+                <div class="task-cat">Planning · Due May 1</div>
+              </div>
+              <div class="task-due">9 weeks</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="page-services" class="tab-panel">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">💼</span> My Booked Services</div>
+    </div>
+    <div class="section-body">
+      <div class="service-grid">
+        <div class="service-item">
+          <div class="service-emoji photo">📷</div>
+          <div class="service-info">
+            <div class="service-name">Photography</div>
+            <div class="service-pkg">Signature Package · 10 hrs · 600+ edited photos · Online gallery</div>
+          </div>
+          <div class="service-right">
+            <div class="service-price">$4,800</div>
+            <div><span class="badge confirmed">✓ Confirmed</span></div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-emoji video">🎬</div>
+          <div class="service-info">
+            <div class="service-name">Videography</div>
+            <div class="service-pkg">Cinematic Package · 8 hrs · Highlight + Full Ceremony</div>
+          </div>
+          <div class="service-right">
+            <div class="service-price">$3,600</div>
+            <div><span class="badge confirmed">✓ Confirmed</span></div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-emoji cater">🍽️</div>
+          <div class="service-info">
+            <div class="service-name">Catering</div>
+            <div class="service-pkg">Plated Dinner for 180 · 5-Course · Full bar package</div>
+          </div>
+          <div class="service-right">
+            <div class="service-price">$7,200</div>
+            <div><span class="badge progress">In Progress</span></div>
+          </div>
+        </div>
+        <div class="service-item">
+          <div class="service-emoji plan">📋</div>
+          <div class="service-info">
+            <div class="service-name">Wedding Planning</div>
+            <div class="service-pkg">Full Planning · Day-of Coordination included</div>
+          </div>
+          <div class="service-right">
+            <div class="service-price">$2,900</div>
+            <div><span class="badge confirmed">✓ Confirmed</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">📂</span> Deliverables</div>
+    </div>
+    <div class="section-body">
+      <a class="gallery-card" href="#">
+        <div class="gallery-icon">📷</div>
+        <div class="gallery-text">
+          <div class="gallery-title">Engagement Photo Gallery</div>
+          <div class="gallery-sub">48 edited photos · Ready to download · Feb 28, 2025</div>
+        </div>
+        <div class="gallery-arrow">→</div>
+      </a>
+      <div class="gallery-card" style="opacity:0.5; cursor:not-allowed;">
+        <div class="gallery-icon">🎬</div>
+        <div class="gallery-text">
+          <div class="gallery-title">Wedding Video</div>
+          <div class="gallery-sub">Delivered within 8 weeks after your wedding</div>
+        </div>
+        <div class="gallery-arrow" style="color:rgba(255,255,255,0.3)">🔒</div>
+      </div>
+      <div class="gallery-card" style="opacity:0.5; cursor:not-allowed;">
+        <div class="gallery-icon">📷</div>
+        <div class="gallery-text">
+          <div class="gallery-title">Wedding Photo Gallery</div>
+          <div class="gallery-sub">Delivered within 6 weeks after your wedding</div>
+        </div>
+        <div class="gallery-arrow" style="color:rgba(255,255,255,0.3)">🔒</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENTS PAGE -->
+<div id="page-payments" class="tab-panel">
+  <div class="stats-strip" style="grid-template-columns: repeat(3,1fr);">
+    <div class="stat-card sage">
+      <div class="stat-label">Total Paid</div>
+      <div class="stat-value">$7,400</div>
+      <div class="stat-sub">1 of 3 payments</div>
+    </div>
+    <div class="stat-card rose">
+      <div class="stat-label">Balance Due</div>
+      <div class="stat-value">$11,100</div>
+      <div class="stat-sub">2 payments remaining</div>
+    </div>
+    <div class="stat-card gold">
+      <div class="stat-label">Next Due</div>
+      <div class="stat-value" style="font-size:20px; padding-top:6px;">July 1, 2025</div>
+      <div class="stat-sub">$7,400 installment</div>
+    </div>
+  </div>
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">💳</span> Payment Schedule</div>
+    </div>
+    <div class="section-body">
+      <div class="payment-list">
+        <div class="payment-item">
+          <div class="payment-dot paid"></div>
+          <div class="payment-info">
+            <div class="payment-type">Retainer / Deposit — Photography + Planning</div>
+            <div class="payment-due">✓ Paid Feb 1, 2025 via Bank Transfer</div>
+          </div>
+          <div>
+            <div class="payment-amount paid">$5,550</div>
+            <div class="payment-status">Paid ✓</div>
+          </div>
+        </div>
+        <div class="payment-item">
+          <div class="payment-dot paid"></div>
+          <div class="payment-info">
+            <div class="payment-type">Catering Deposit</div>
+            <div class="payment-due">✓ Paid Feb 1, 2025 via Credit Card</div>
+          </div>
+          <div>
+            <div class="payment-amount paid">$1,850</div>
+            <div class="payment-status">Paid ✓</div>
+          </div>
+        </div>
+        <div class="payment-item" style="background: #fff8e1; border: 1px solid #ffe082;">
+          <div class="payment-dot pending"></div>
+          <div class="payment-info">
+            <div class="payment-type">Installment — All Services</div>
+            <div class="payment-due">Due July 1, 2025</div>
+          </div>
+          <div>
+            <div class="payment-amount pending">$7,400</div>
+            <div class="payment-status" style="color: #f57c00;">Upcoming</div>
+          </div>
+        </div>
+        <div class="payment-item">
+          <div class="payment-dot pending"></div>
+          <div class="payment-info">
+            <div class="payment-type">Final Payment — All Services</div>
+            <div class="payment-due">Due Sep 18, 2025</div>
+          </div>
+          <div>
+            <div class="payment-amount pending">$3,700</div>
+            <div class="payment-status">Upcoming</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKLIST PAGE -->
+<div id="page-checklist" class="tab-panel">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">✅</span> Wedding Checklist</div>
+      <span style="font-size:12px; color:var(--warm-gray);">7 of 18 complete</span>
+    </div>
+    <div class="section-body">
+      <div style="margin-bottom: 16px;">
+        <div class="progress-label"><span>Overall Progress</span><strong>39%</strong></div>
+        <div class="progress-bar"><div class="progress-fill" style="width:39%"></div></div>
+      </div>
+
+      <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--warm-gray); margin-bottom:10px;">📷 Photography</div>
+      <div class="task-list" style="margin-bottom:20px;">
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Sign Photography Contract</div>
+            <div class="task-cat">Completed Feb 1, 2025</div>
+          </div>
+        </div>
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Complete Photography Questionnaire</div>
+            <div class="task-cat">Completed Feb 5, 2025</div>
+          </div>
+        </div>
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Engagement Session</div>
+            <div class="task-cat">Completed Feb 14, 2025</div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-check"></div>
+          <div class="task-info">
+            <div class="task-name">Confirm Wedding Day Shot List</div>
+            <div class="task-cat">Photography</div>
+          </div>
+          <div class="task-due">May 1</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--warm-gray); margin-bottom:10px;">🎬 Videography</div>
+      <div class="task-list" style="margin-bottom:20px;">
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Complete Videography Questionnaire</div>
+            <div class="task-cat">Completed Feb 6, 2025</div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-check"></div>
+          <div class="task-info">
+            <div class="task-name">Submit Song Selections for Highlight Video</div>
+            <div class="task-cat">Videography</div>
+          </div>
+          <div class="task-due urgent">Apr 15</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--warm-gray); margin-bottom:10px;">🍽️ Catering</div>
+      <div class="task-list" style="margin-bottom:20px;">
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Select Menu Type</div>
+            <div class="task-cat">Completed Feb 3, 2025 · Plated Dinner chosen</div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-check"></div>
+          <div class="task-info">
+            <div class="task-name">Submit Dietary Requirements</div>
+            <div class="task-cat">Catering</div>
+          </div>
+          <div class="task-due urgent">Mar 30</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-check"></div>
+          <div class="task-info">
+            <div class="task-name">Menu Tasting Appointment</div>
+            <div class="task-cat">Catering · Scheduled Apr 12</div>
+          </div>
+          <div class="task-due">Apr 12</div>
+        </div>
+      </div>
+
+      <div style="font-size:12px; letter-spacing:0.08em; text-transform:uppercase; color:var(--warm-gray); margin-bottom:10px;">📋 Planning</div>
+      <div class="task-list">
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Planning Kickoff Call</div>
+            <div class="task-cat">Completed Jan 28, 2025</div>
+          </div>
+        </div>
+        <div class="task-item done" onclick="toggleTask(this)">
+          <div class="task-check">✓</div>
+          <div class="task-info">
+            <div class="task-name">Share Vision Board & Inspiration</div>
+            <div class="task-cat">Completed Feb 10, 2025</div>
+          </div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-check"></div>
+          <div class="task-info">
+            <div class="task-name">Confirm Final Guest Count</div>
+            <div class="task-cat">Planning</div>
+          </div>
+          <div class="task-due">Jun 1</div>
+        </div>
+        <div class="task-item" onclick="toggleTask(this)">
+          <div class="task-check"></div>
+          <div class="task-info">
+            <div class="task-name">Day-Of Timeline Review</div>
+            <div class="task-cat">Planning</div>
+          </div>
+          <div class="task-due">Sep 15</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MESSAGES PAGE -->
+<div id="page-messages" class="tab-panel">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">💬</span> Messages with Bloom & Co.</div>
+    </div>
+    <div class="section-body">
+      <div class="messages-area" id="msg-area">
+        <div>
+          <div class="message-bubble staff">
+            Hi Sophie & Ryan! Welcome to your Bloom & Co. client portal. We're so excited to be part of your special day! 🎉 Don't hesitate to message us anytime.
+          </div>
+          <div class="message-meta">Bloom & Co. Team · Jan 28, 2025</div>
+        </div>
+        <div style="align-items:flex-end; display:flex; flex-direction:column;">
+          <div class="message-bubble client">
+            Thank you so much! We're so excited too. Can we discuss some catering menu options?
+          </div>
+          <div class="message-meta right">Sophie · Jan 30, 2025</div>
+        </div>
+        <div>
+          <div class="message-bubble staff">
+            Absolutely! We've scheduled a menu tasting for April 12th — we'll send you a Zoom link to discuss options beforehand. In the meantime, please fill in the dietary requirements in your checklist!
+          </div>
+          <div class="message-meta">Emma (Planning) · Feb 1, 2025</div>
+        </div>
+        <div style="align-items:flex-end; display:flex; flex-direction:column;">
+          <div class="message-bubble client">
+            Perfect! We also have 3 guests with nut allergies and 2 vegetarians. I'll add full details soon.
+          </div>
+          <div class="message-meta right">Ryan · Feb 2, 2025</div>
+        </div>
+        <div>
+          <div class="message-bubble staff">
+            Your engagement photos are ready! 📷 The gallery link has been added to your portal under Gallery & Videos. We hope you love them as much as we do! 🌸
+          </div>
+          <div class="message-meta">Jake (Photography) · Feb 28, 2025</div>
+        </div>
+      </div>
+      <div class="message-input-row">
+        <textarea class="message-input" id="msg-input" placeholder="Type a message..." onkeydown="handleMsgKey(event)" rows="1"></textarea>
+        <button class="send-btn" onclick="sendMessage()">→</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY PAGE -->
+<div id="page-gallery" class="tab-panel">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">📷</span> Gallery & Deliverables</div>
+    </div>
+    <div class="section-body">
+      <a class="gallery-card" href="#">
+        <div class="gallery-icon">📷</div>
+        <div class="gallery-text">
+          <div class="gallery-title">Engagement Session Gallery</div>
+          <div class="gallery-sub">48 edited photos · Ready to view & download · Feb 28, 2025</div>
+        </div>
+        <div class="gallery-arrow">→</div>
+      </a>
+      <div style="opacity:0.5;">
+        <div class="gallery-card" style="cursor:not-allowed;">
+          <div class="gallery-icon">📷</div>
+          <div class="gallery-text">
+            <div class="gallery-title">Wedding Photo Gallery</div>
+            <div class="gallery-sub">🔒 Delivered within 6 weeks after Oct 18, 2025</div>
+          </div>
+        </div>
+        <div class="gallery-card" style="cursor:not-allowed; margin-top:0;">
+          <div class="gallery-icon">🎬</div>
+          <div class="gallery-text">
+            <div class="gallery-title">Wedding Highlight Film</div>
+            <div class="gallery-sub">🔒 Delivered within 8 weeks after Oct 18, 2025</div>
+          </div>
+        </div>
+        <div class="gallery-card" style="cursor:not-allowed; margin-top:0;">
+          <div class="gallery-icon">🎬</div>
+          <div class="gallery-text">
+            <div class="gallery-title">Full Ceremony Recording</div>
+            <div class="gallery-sub">🔒 Delivered within 8 weeks after Oct 18, 2025</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTRACTS PAGE -->
+<div id="page-contracts" class="tab-panel">
+  <div class="section-card">
+    <div class="section-header">
+      <div class="section-title"><span class="icon">📄</span> Contracts & Documents</div>
+    </div>
+    <div class="section-body">
+      <div class="task-list">
+        <div class="task-item">
+          <div style="font-size:22px;">📄</div>
+          <div class="task-info">
+            <div class="task-name">Photography Service Agreement</div>
+            <div class="task-cat">Signed Feb 1, 2025</div>
+          </div>
+          <span class="badge confirmed">✓ Signed</span>
+        </div>
+        <div class="task-item">
+          <div style="font-size:22px;">📄</div>
+          <div class="task-info">
+            <div class="task-name">Videography Service Agreement</div>
+            <div class="task-cat">Signed Feb 1, 2025</div>
+          </div>
+          <span class="badge confirmed">✓ Signed</span>
+        </div>
+        <div class="task-item">
+          <div style="font-size:22px;">📄</div>
+          <div class="task-info">
+            <div class="task-name">Full Planning Agreement</div>
+            <div class="task-cat">Signed Feb 2, 2025</div>
+          </div>
+          <span class="badge confirmed">✓ Signed</span>
+        </div>
+        <div class="task-item" style="background:#fff8e1; border-color:#ffe082;">
+          <div style="font-size:22px;">📄</div>
+          <div class="task-info">
+            <div class="task-name">Catering Service Agreement</div>
+            <div class="task-cat">Awaiting your signature</div>
+          </div>
+          <span class="badge pending">⚠ Pending</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+```
+
+  </div>
+</main>
+
+<script>
+  const pages = ['dashboard','services','payments','checklist','messages','gallery','contracts'];
+  const titles = {
+    dashboard: 'Welcome to your portal',
+    services: 'My Services',
+    payments: 'Payment Schedule',
+    checklist: 'Wedding Checklist',
+    messages: 'Messages',
+    gallery: 'Gallery & Videos',
+    contracts: 'Contracts & Documents'
+  };
+
+  // Bottom nav pages (subset shown in bottom bar)
+  const bnavPages = ['dashboard','services','payments','checklist','messages','gallery'];
+
+  function setPage(page) {
+    pages.forEach(p => {
+      document.getElementById('page-' + p).classList.remove('active');
+    });
+    // Sidebar nav items
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('page-' + page).classList.add('active');
+    document.getElementById('page-title').textContent = titles[page];
+
+    // Update sidebar active state by data attribute
+    const sidebarItem = document.querySelector(`.nav-item[data-page="${page}"]`);
+    if (sidebarItem) sidebarItem.classList.add('active');
+
+    // Update bottom nav active state
+    bnavPages.forEach(p => {
+      const el = document.getElementById('bnav-' + p);
+      if (el) el.classList.toggle('active', p === page);
+    });
+
+    // Close sidebar on mobile after navigation
+    closeSidebar();
+
+    // Scroll to top
+    window.scrollTo(0, 0);
+  }
+
+  function toggleSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const hamburger = document.getElementById('hamburger-btn');
+    const isOpen = sidebar.classList.contains('open');
+    if (isOpen) {
+      closeSidebar();
+    } else {
+      sidebar.classList.add('open');
+      overlay.classList.add('visible');
+      hamburger.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+  }
+
+  function closeSidebar() {
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('sidebar-overlay');
+    const hamburger = document.getElementById('hamburger-btn');
+    sidebar.classList.remove('open');
+    overlay.classList.remove('visible');
+    hamburger.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function toggleTask(el) {
+    el.classList.toggle('done');
+    const check = el.querySelector('.task-check');
+    check.textContent = el.classList.contains('done') ? '✓' : '';
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('msg-input');
+    const text = input.value.trim();
+    if (!text) return;
+
+    const area = document.getElementById('msg-area');
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = 'align-items:flex-end; display:flex; flex-direction:column;';
+    wrapper.innerHTML = `
+      <div class="message-bubble client">${text}</div>
+      <div class="message-meta right">You · Just now</div>
+    `;
+    area.appendChild(wrapper);
+    input.value = '';
+    area.scrollTop = area.scrollHeight;
+
+    setTimeout(() => {
+      const reply = document.createElement('div');
+      reply.innerHTML = `
+        <div class="message-bubble staff">Thanks for your message! Our team will get back to you shortly. 💛</div>
+        <div class="message-meta">Bloom & Co. Team · Just now</div>
+      `;
+      area.appendChild(reply);
+      area.scrollTop = area.scrollHeight;
+    }, 1200);
+  }
+
+  function handleMsgKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  // Close sidebar on escape key
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closeSidebar();
+  });
+</script>
+
+</body>
+</html>
